@@ -1,11 +1,11 @@
 package ru.yandex.praktikum.model;
 
-public abstract class Food {
+public abstract class Food implements Discountable {
     protected int amount;
     protected double price;
     protected boolean isVegetarian;
 
-    public Food(int amount, double price) {
+    protected Food(int amount, double price) {
         this.amount = amount;
         this.price = price;
     }
@@ -17,4 +17,9 @@ public abstract class Food {
     public double getTotalPrice() {
         return amount * price;
     }
+    @Override
+    public double getDiscount() {
+        return 0;
+    }
+
 }
